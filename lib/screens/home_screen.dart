@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../config.dart';
 
 /// Home: shows the reading log.
-/// TODO(P1) AppBar title contains studentId · empty-state text when the list is empty
 /// TODO(P3) each row is a Row (not ListTile): CircleAvatar(pages) · title · status icon
 ///          counter "อ่านจบ m/n เล่ม" · a very long title must not overflow
 /// TODO(P4) FAB opens AddScreen and waits for the Book it pops
@@ -21,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('บันทึกการอ่าน · $studentId')),
-      body: const Center(child: Text('TODO: Home')),
+      body: const Center(child: Text('ยังไม่มีหนังสือ กด + เพื่อเพิ่ม')),
     );
   }
 }
