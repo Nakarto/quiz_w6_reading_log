@@ -6,7 +6,7 @@ import 'add_screen.dart';
 import 'detail_screen.dart';
 
 /// Home: shows the reading log.
-/// TODO(P6) decide where the list lives
+/// Home is the only owner of the book list; Add and Detail just pop results.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
