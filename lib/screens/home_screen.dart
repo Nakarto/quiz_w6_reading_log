@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../config.dart';
 import '../models/book.dart';
 import 'add_screen.dart';
+import 'detail_screen.dart';
 
 /// Home: shows the reading log.
-/// TODO(P5) tapping a row opens DetailScreen(book: ...) and waits for true
 /// TODO(P6) decide where the list lives
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -26,6 +26,15 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _books.add(book));
   }
 
+  Future<void> _openDetail(Book book) async {
+    final finished = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => DetailScreen(book: book)),
+    );
+    if (!mounted || finished != true) return;
+    setState(() => book.finished = true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final finishedCount = _books.where((b) => b.finished).length;
@@ -39,7 +48,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ? const Center(child: Text('ยังไม่มีหนังสือ กด + เพื่อเพิ่ม'))
                 : ListView.builder(
                     itemCount: _books.length,
-                    itemBuilder: (_, i) => _BookRow(book: _books[i]),
+                    itemBuilder: (_, i) => _BookRow(
+                      book: _books[i],
+                      onTap: () => _openDetail(_books[i]),
+                    ),
                   ),
           ),
         ],
@@ -53,30 +65,37 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _BookRow extends StatelessWidget {
-  const _BookRow({required this.book});
+  const _BookRow({required this.book, required this.onTap});
 
   final Book book;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        children: [
-          CircleAvatar(child: Text('${book.pages}')),
-          const SizedBox(width: 12),
-          // Expanded gives the title only the space left over, so a long one
-          // wraps instead of pushing the icon off the screen.
-          Expanded(
-            child: Text(
-              book.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Row(
+          children: [
+            CircleAvatar(child: Text('${book.pages}')),
+            const SizedBox(width: 12),
+            // Expanded gives the title only the space left over, so a long one
+            // wraps instead of pushing the icon off the screen.
+            Expanded(
+              child: Text(
+                book.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  decoration: book.finished ? TextDecoration.lineThrough : null,
+                ),
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          const Icon(Icons.menu_book),
-        ],
+            const SizedBox(width: 12),
+            Icon(book.finished ? Icons.check_circle : Icons.menu_book),
+          ],
+        ),
       ),
     );
   }
