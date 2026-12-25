@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/book.dart';
 import '../validators.dart';
 
 /// Add: a Form with two fields (title, pages) that use lib/validators.dart.
-/// TODO(P4) Save pops a Book back to Home
+/// Save pops the new Book back to Home; Back pops null.
 /// TODO(P6) release what you create in this State
 class AddScreen extends StatefulWidget {
   const AddScreen({super.key});
@@ -19,6 +20,11 @@ class _AddScreenState extends State<AddScreen> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
+    final book = Book(
+      _titleController.text.trim(),
+      int.parse(_pagesController.text.trim()),
+    );
+    Navigator.pop(context, book);
   }
 
   @override
