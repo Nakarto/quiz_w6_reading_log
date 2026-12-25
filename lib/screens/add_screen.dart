@@ -5,7 +5,6 @@ import '../validators.dart';
 
 /// Add: a Form with two fields (title, pages) that use lib/validators.dart.
 /// Save pops the new Book back to Home; Back pops null.
-/// TODO(P6) release what you create in this State
 class AddScreen extends StatefulWidget {
   const AddScreen({super.key});
 
@@ -17,6 +16,13 @@ class _AddScreenState extends State<AddScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _pagesController = TextEditingController();
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _pagesController.dispose();
+    super.dispose();
+  }
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
