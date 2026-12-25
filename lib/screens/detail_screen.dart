@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Detail: shows one book.
 /// TODO(P5) receive the Book in the constructor · button "อ่านจบแล้ว" reports back to Home
