@@ -5,8 +5,6 @@ import '../models/book.dart';
 import 'add_screen.dart';
 
 /// Home: shows the reading log.
-/// TODO(P3) each row is a Row (not ListTile): CircleAvatar(pages) · title · status icon
-///          counter "อ่านจบ m/n เล่ม" · a very long title must not overflow
 /// TODO(P5) tapping a row opens DetailScreen(book: ...) and waits for true
 /// TODO(P6) decide where the list lives
 class HomeScreen extends StatefulWidget {
@@ -30,17 +28,55 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final finishedCount = _books.where((b) => b.finished).length;
     return Scaffold(
       appBar: AppBar(title: const Text('บันทึกการอ่าน · $studentId')),
-      body: _books.isEmpty
-          ? const Center(child: Text('ยังไม่มีหนังสือ กด + เพื่อเพิ่ม'))
-          : ListView.builder(
-              itemCount: _books.length,
-              itemBuilder: (_, i) => Text(_books[i].title),
-            ),
+      body: Column(
+        children: [
+          Text('อ่านจบ $finishedCount/${_books.length} เล่ม'),
+          Expanded(
+            child: _books.isEmpty
+                ? const Center(child: Text('ยังไม่มีหนังสือ กด + เพื่อเพิ่ม'))
+                : ListView.builder(
+                    itemCount: _books.length,
+                    itemBuilder: (_, i) => _BookRow(book: _books[i]),
+                  ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: _openAdd,
         child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+
+class _BookRow extends StatelessWidget {
+  const _BookRow({required this.book});
+
+  final Book book;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Row(
+        children: [
+          CircleAvatar(child: Text('${book.pages}')),
+          const SizedBox(width: 12),
+          // Expanded gives the title only the space left over, so a long one
+          // wraps instead of pushing the icon off the screen.
+          Expanded(
+            child: Text(
+              book.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 12),
+          const Icon(Icons.menu_book),
+        ],
       ),
     );
   }
